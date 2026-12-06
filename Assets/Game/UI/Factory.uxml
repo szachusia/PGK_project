@@ -1,0 +1,140 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Factory.uss" />
+    <ui:VisualElement name="root" class="fc-root" picking-mode="Ignore">
+        <ui:VisualElement name="world-layer" class="world-layer" picking-mode="Ignore" />
+
+        <!-- HUD podczas zmiany -->
+        <ui:VisualElement name="hud" class="hud hidden" picking-mode="Ignore">
+            <ui:VisualElement class="hud-top">
+                <ui:Button name="pause-button" class="icon-btn">
+                    <ui:VisualElement class="icon icon--pause" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="help-button" class="icon-btn icon-btn--text" text="?" />
+                <ui:VisualElement class="hud-level">
+                    <ui:Label name="level-num" class="lcd hud-num" text="01" />
+                    <ui:Label name="level-title" class="hud-title" text="" />
+                </ui:VisualElement>
+                <ui:VisualElement name="stages" class="stages" />
+                <ui:VisualElement name="lives" class="lives">
+                    <ui:VisualElement class="life" />
+                    <ui:VisualElement class="life" />
+                    <ui:VisualElement class="life" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="hazard-strip" picking-mode="Ignore" />
+            <ui:VisualElement class="objective-row" picking-mode="Ignore">
+                <ui:Label name="objective" class="objective hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="toast-row" picking-mode="Ignore">
+                <ui:Label name="toast" class="toast toast--hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:VisualElement name="actions" class="actions hidden" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="banner-row" picking-mode="Ignore">
+            <ui:Label name="banner" class="banner banner--hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Ekran tytułowy -->
+        <ui:VisualElement name="title-screen" class="screen screen--title hidden">
+            <ui:VisualElement class="logo">
+                <ui:VisualElement class="hazard-strip" />
+                <ui:Label class="logo-top" text="FABRYKA" />
+                <ui:Label class="logo-main" text="KOMPRESJI" />
+                <ui:VisualElement class="hazard-strip" />
+            </ui:VisualElement>
+            <ui:Button name="play-button" class="btn btn--primary btn--hero" text="GRAJ" />
+            <ui:VisualElement class="corner">
+                <ui:Button name="quit-button" class="icon-btn">
+                    <ui:VisualElement class="icon icon--exit" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Wybór poziomu -->
+        <ui:VisualElement name="levels-screen" class="screen screen--levels hidden">
+            <ui:VisualElement class="levels-header panel">
+                <ui:Button name="levels-back" class="icon-btn">
+                    <ui:VisualElement class="icon icon--return" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Label class="screen-title" text="WYBÓR ZMIANY" />
+                <ui:VisualElement class="star-total">
+                    <ui:VisualElement class="star-total-icon" />
+                    <ui:Label name="star-total" class="lcd star-total-value" text="0/24" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="level-grid" class="level-grid" />
+            <ui:VisualElement class="levels-footer">
+                <ui:Button name="reset-progress" class="btn btn--small btn--dark" text="Wyzeruj postęp" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Pauza -->
+        <ui:VisualElement name="pause-screen" class="screen screen--modal hidden">
+            <ui:VisualElement class="modal panel">
+                <ui:VisualElement class="hazard-strip" />
+                <ui:Label class="modal-title" text="PAUZA" />
+                <ui:VisualElement class="modal-buttons">
+                    <ui:Button name="pause-resume" class="btn btn--primary" text="Wznów" />
+                    <ui:Button name="pause-restart" class="btn" text="Od nowa" />
+                    <ui:Button name="pause-levels" class="btn" text="Wybór zmiany" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Porażka -->
+        <ui:VisualElement name="fail-screen" class="screen screen--modal hidden">
+            <ui:VisualElement class="modal panel">
+                <ui:VisualElement class="hazard-strip hazard-strip--orange" />
+                <ui:Label class="modal-title" text="ZMIANA PRZERWANA" />
+                <ui:VisualElement class="lives lives--big">
+                    <ui:VisualElement class="life life--off" />
+                    <ui:VisualElement class="life life--off" />
+                    <ui:VisualElement class="life life--off" />
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-buttons">
+                    <ui:Button name="fail-retry" class="btn btn--primary" text="Spróbuj ponownie" />
+                    <ui:Button name="fail-levels" class="btn" text="Wybór zmiany" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Wynik -->
+        <ui:VisualElement name="result-screen" class="screen screen--modal hidden">
+            <ui:VisualElement class="modal modal--wide panel">
+                <ui:VisualElement class="hazard-strip" />
+                <ui:Label name="result-title" class="modal-title" text="ZMIANA ZALICZONA" />
+                <ui:VisualElement name="result-stars" class="result-stars" />
+                <ui:VisualElement name="result-tiles" class="tiles" />
+                <ui:VisualElement name="result-codes" class="result-codes" />
+                <ui:VisualElement name="result-rle-row" class="result-rle">
+                    <ui:Label class="tile-caption" text="RLE" />
+                    <ui:Label name="result-rle" class="lcd result-rle-value" text="" />
+                </ui:VisualElement>
+                <ui:VisualElement class="result-buttons">
+                    <ui:Button name="result-levels" class="icon-btn icon-btn--light">
+                        <ui:VisualElement class="icon icon--grid" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="result-retry" class="icon-btn icon-btn--light">
+                        <ui:VisualElement class="icon icon--return" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="result-next" class="btn btn--primary btn--next" text="Dalej" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Instrukcja stanowiska -->
+        <ui:VisualElement name="briefing-screen" class="screen screen--modal hidden">
+            <ui:VisualElement class="modal modal--brief panel">
+                <ui:VisualElement class="hazard-strip" />
+                <ui:Label name="brief-tag" class="brief-tag" />
+                <ui:Label name="brief-title" class="brief-title" />
+                <ui:VisualElement name="brief-body" class="brief-body" />
+                <ui:VisualElement name="brief-example" class="brief-example" />
+                <ui:Label name="brief-controls" class="brief-controls" />
+                <ui:Button name="brief-ok" class="btn btn--primary brief-ok" text="Do pracy" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
